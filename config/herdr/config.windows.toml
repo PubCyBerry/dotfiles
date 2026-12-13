@@ -1,10 +1,1 @@
-[terminal]
-default_shell = "C:/Program Files/Git/bin/bash.exe"
-
-[[keys.command]]
-key = "prefix+alt+p"
-type = "pane"
-command = "pwsh"
-
-[ui]
-agent_panel_sort = "priority"
+shell = ["C:/Program Files/Git/bin/bash.exe"]

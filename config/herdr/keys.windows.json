@@ -1,0 +1,8 @@
+{
+  "global": { "ctrl-b": "mod.open:tui-prefix" },
+  "terminal": { "ctrl-b": "mod.open:tui-prefix" },
+  "mod:tui-prefix": {
+    "ctrl-b": "tui-prefix.send-prefix",
+    "alt-p": "tui-prefix.powershell"
+  }
+}

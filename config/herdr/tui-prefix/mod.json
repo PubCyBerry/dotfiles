@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "PowerShell shortcut",
+  "overlay": { "kind": "popup", "at": "top", "offset": 54, "width": 382, "height": 74 }
+}

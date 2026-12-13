@@ -130,7 +130,6 @@ merge_config config/codex/hooks.json "$HOME/.codex/hooks.json"
 deploy config/codex/hooks "$HOME/.codex/hooks"
 merge_config config/agy/hooks.json "$HOME/.gemini/config/hooks.json"
 deploy config/agy/hooks "$HOME/.gemini/hooks"
-merge_config config/herdr/config.toml "$HOME/.config/herdr/config.toml"
 deploy config/tmux/tmux.linux.conf "$HOME/.tmux.conf"
 deploy config/nvim "$HOME/.config/nvim"
 deploy config/starship.toml "$HOME/.config/starship.toml"
@@ -151,10 +150,25 @@ step 'npm global packages'
 # shellcheck disable=SC2046  # 매니페스트 항목을 인자로 펼친다
 npm install -g $(manifest npm-global.txt) || fail 'npm install -g'
 
-step 'Claude Code, Antigravity CLI, herdr'
+step 'Claude Code, Antigravity CLI'
 install_or_update claude https://claude.ai/install.sh
 install_or_update agy https://antigravity.google/cli/install.sh
-if [[ $OS != Darwin ]]; then install_or_update herdr https://herdr.dev/install.sh; fi
+
+step 'Herdr Core'
+install_or_update herdr-core https://releases.herdr.dev/core/install.sh
+
+step 'Herdr Desktop'
+# Rosetta에서 uname은 x86_64를 반환한다. 실제 Intel Mac에만 Desktop 빌드가 없다.
+if [[ $OS == Darwin && $(uname -m) == x86_64 ]] && [[ $(sysctl -n hw.optional.arm64 2>/dev/null) != 1 ]]; then
+    echo '    Intel Mac: skipping Herdr Desktop (Core only)'
+else
+    curl -fsSL https://releases.herdr.dev/app/install.sh | sh || fail 'herdr-app installer failed'
+fi
+
+if command -v herdr >/dev/null || [[ -d $HOME/.config/herdr || -d $HOME/.cache/herdr ||
+    -d $HOME/.agents/skills/herdr || -d $HOME/.claude/skills/herdr ]]; then
+    echo '    Legacy Herdr TUI detected. After a successful install, follow docs/herdr-migration.md.'
+fi
 
 step 'shell profiles'
 if [[ $OS == Darwin ]]; then
