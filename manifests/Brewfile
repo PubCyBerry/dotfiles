@@ -21,4 +21,3 @@ brew "lazygit"
 brew "uv"
 brew "prek"
 brew "shellcheck"
-brew "herdr"        # Windows·Linux는 install 스크립트가 공식 installer로 설치한다

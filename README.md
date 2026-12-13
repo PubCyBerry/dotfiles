@@ -37,7 +37,7 @@ Windows 11, macOS, Ubuntu에서 같은 터미널 환경과 AI 코딩 에이전�
 | zoxide, starship | 자주 가는 디렉터리로 이동(`z`), 셸 프롬프트 |
 | lazygit | git TUI |
 | prek, shellcheck | pre-commit hook 실행기, 셸 스크립트 검사 |
-| herdr | 코딩 에이전트용 터미널 멀티플렉서 |
+| Herdr Core (`hc`), Herdr Desktop (`herdr-app`) | 터미널과 에이전트 실행, 데스크톱 작업 공간 관리 |
 
 ### AI 코딩 에이전트
 
@@ -53,7 +53,7 @@ Windows 11, macOS, Ubuntu에서 같은 터미널 환경과 AI 코딩 에이전�
 Claude Code에는 플러그인([`manifests/plugins.txt`](manifests/plugins.txt))과 skill([`manifests/skills.txt`](manifests/skills.txt))도 설치합니다.
 
 - 플러그인: Codex 연동(codex), statusline(claude-hud), 출력 스타일(fluent-output), YAGNI 모드(ponytail)
-- skill: 문서 파일 처리(pdf, docx, pptx, xlsx), skill 작성(skill-creator), 저장소 스캐폴딩(repo-scaffold), herdr 제어(herdr)
+- skill: 문서 파일 처리(pdf, docx, pptx, xlsx), skill 작성(skill-creator), 저장소 스캐폴딩(repo-scaffold), Herdr 제어(herdr-core)
 
 ### 설정
 
@@ -64,13 +64,18 @@ Claude Code에는 플러그인([`manifests/plugins.txt`](manifests/plugins.txt))
 | tmux | 마우스, truecolor, Neovim과 Claude Code에 맞춘 키 입력 설정 |
 | Claude Code | 현재 시각 주입 hook, statusline(claude-hud와 ccusage), 출력 스타일, 커밋 서명 끄기 |
 | Codex, Antigravity | 현재 시각 주입 hook |
-| herdr, starship | 각 도구의 설정 파일 |
+| Herdr (Windows) | Git Bash 기본 셸, `Ctrl+B`를 누른 뒤 `Alt+P`로 PowerShell 창 분할 |
+| starship | 프롬프트 설정 |
 
 install을 다시 실행할 때 직접 바꾼 설정이 남는지는 파일마다 다릅니다. git 설정은 아직 값이 없는 키만 넣고, 에이전트 설정 파일(`~/.claude/settings.json` 등)은 기존 값이 이기도록 병합하고, 셸 프로파일은 dotfiles가 넣은 블록만 교체합니다. 나머지 설정 파일(Neovim, tmux, starship 등)은 매번 저장소 내용으로 덮어씁니다. 파일별 배포 방식은 [배포 방식](ARCHITECTURE.md#배포-방식)에 있습니다.
 
 ## Quickstart
 
 에이전트에게 설치를 맡기려면 이 저장소의 `INSTALL.md`를 읽고 설치하라고 요청합니다. 에이전트가 전제 조건을 확인하고 install을 실행한 뒤, 실패와 남은 할 일을 보고합니다. 직접 설치하려면 아래 OS별 명령을 실행합니다.
+
+Herdr Core와 Desktop은 [공식 설치기](https://herdr.dev/download/)로 설치합니다. Windows는 x64를 지원하며 Intel Mac에는 Core만 설치합니다. Ubuntu에서 Desktop을 실행하려면 데스크톱 세션과 Vulkan 드라이버가 필요합니다.
+
+이전 설치본에 `herdr`가 있으면 에이전트가 설치 성공 후 [Herdr TUI 전환 절차](docs/herdr-migration.md)를 수행합니다. 스크립트를 직접 실행한 경우에는 같은 절차로 정리합니다. 실행 중인 TUI 세션은 Core로 옮겨지지 않습니다.
 
 ### Windows 11
 

@@ -29,6 +29,7 @@ okf_version: "0.2"
 
 # 절차
 
+* [Herdr TUI 전환](herdr-migration.md) - 이전 dotfiles가 설치한 Herdr TUI를 찾아 Core와 Desktop 설치 후 정리한다.
 * [구버전 설치 잔재 정리 (에이전트용 프롬프트)](legacy-cleanup.md) - #10 이전 install로 설치한 머신의 잔재를 정리하는 에이전트용 임시 절차로, 정리할 머신이 남지 않으면 지운다.
 
 # 저장소 루트 문서

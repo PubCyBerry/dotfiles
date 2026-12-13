@@ -2,7 +2,7 @@
 type: Playbook
 title: 구버전 설치 잔재 정리 (에이전트용 프롬프트)
 description: "#10 이전 install로 설치한 머신의 잔재를 정리하는 에이전트용 임시 절차로, 정리할 머신이 남지 않으면 지운다."
-generated: { by: claude-code/claude-fable-5-2, at: 2026-11-13T14:01:27+09:00 }
+generated: { by: codex/gpt-6, at: 2026-12-13T18:59:57+09:00 }
 ---
 
 # 구버전 설치 잔재 정리 (에이전트용 프롬프트)
@@ -50,7 +50,7 @@ generated: { by: claude-code/claude-fable-5-2, at: 2026-11-13T14:01:27+09:00 }
 | 예전 로컬 skill 사본 | `~/.gemini/config/skills/{subagent-creator,repo-scaffold}`가 실제 디렉터리 | 바로 정리. 심볼릭 링크면 다른 도구 소유이므로 둔다. `~/.claude/skills`의 같은 이름은 새 install이 덮어쓰므로 둔다 |
 | Neovim yazi 플러그인 | `lua/plugins/yazi.lua` (Windows `%LOCALAPPDATA%\nvim`, Unix `~/.config/nvim`) | 바로 정리. 새 install은 남은 파일을 지우지 않는다 |
 | 빈 전역 지침 파일 | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.gemini/config/GEMINI.md` 중 크기가 0바이트인 파일 | 바로 정리. 예전 install이 빈 `config/agents/global.md`를 복사한 것이다. #10 이후 설치본에도 남아 있다. 내용이 있는 파일은 사용자 것이므로 둔다 |
-| 백업 파일 | `~/.claude`, `~/.codex`, `~/.gemini`, `~/.tmux.conf`, herdr·yazi·nvim 설정 디렉터리의 `*.dotfiles-backup`, `*.dotfiles-backup.<숫자>` | 바로 정리. 예전 install이 덮어쓰기 전 원본을 남긴 것이고 쓰는 곳이 없다 |
+| 백업 파일 | `~/.claude`, `~/.codex`, `~/.gemini`, `~/.tmux.conf`, yazi, nvim 설정 디렉터리의 `*.dotfiles-backup`, `*.dotfiles-backup.<숫자>` | 바로 정리. 예전 install이 덮어쓰기 전 원본을 남긴 것이고 쓰는 곳이 없다 |
 
 새 install은 기존 값이 이기는 병합이라, 아래 옛 값이 남아 있으면 고쳐지지 않는다. 해당하면 jq·yq로 고친 뒤 결과가 올바른 JSON·TOML인지 확인하고 같은 파일에 쓴다(BOM 없는 UTF-8).
 
@@ -66,12 +66,6 @@ generated: { by: claude-code/claude-fable-5-2, at: 2026-11-13T14:01:27+09:00 }
       else . end' FILE
   ```
 
-- herdr `config.toml`(Windows `%APPDATA%\herdr\config.toml`, Unix `~/.config/herdr/config.toml`): herdr가 남긴 빈 값(`default_shell = ""`, `shell_mode = ""`)을 지운다. 실제 값은 둔다.
-
-  ```bash
-  yq -p toml -o toml 'del(.terminal.default_shell | select(. == "")) | del(.terminal.shell_mode | select(. == ""))' FILE
-  ```
-
 ## 3. Windows
 
 | 항목 | 확인 | 처리 |
@@ -82,7 +76,6 @@ generated: { by: claude-code/claude-fable-5-2, at: 2026-11-13T14:01:27+09:00 }
 | 중복 Neovim PATH | User PATH의 `C:\Program Files\Neovim\bin` | Machine PATH에도 있으면 User 쪽만 바로 정리 |
 | `WINGET_PKGS` 변수 | User 환경변수 `WINGET_PKGS`, PATH의 `%WINGET_PKGS%\...` | 값이 `%LOCALAPPDATA%\Microsoft\WinGet\Packages`면 PATH 항목을 `%LOCALAPPDATA%\Microsoft\WinGet\Packages\...`로 바꾼 뒤 변수 삭제 |
 | PATH 백업 | `%USERPROFILE%\env_user_backup_*.reg`, `env_system_backup_*.reg` | 확인 필요. 예전 PATH 정리 스크립트가 남긴 백업이다 |
-| herdr preview 채널 | `herdr --version`에 `preview` | 바로 정리: `herdr channel set stable`. 거부되면 `herdr update`를 한 번 실행한 뒤 다시 시도한다 |
 | winget으로 깐 Claude Code | `winget list --id Anthropic.ClaudeCode --exact` | 확인 필요. 새 install은 공식 installer를 쓰고 winget 목록에서 뺐으므로 업데이트가 멈춘다. 사용자에게 안내: 에이전트를 끄고 별도 터미널에서 `winget uninstall --id Anthropic.ClaudeCode --exact` 후 `irm https://claude.ai/install.ps1 \| iex` |
 
 환경변수와 PATH는 PowerShell로 레지스트리를 직접 다룬다.
@@ -124,6 +117,8 @@ fnm·bun·nvim은 새 install이 최신 릴리스를 새 위치에 다시 받는
 - 마지막의 실패 요약을 그대로 보고한다.
 
 ## 7. 설치 후 정리
+
+설치가 성공하면 [Herdr TUI 전환](herdr-migration.md)을 먼저 수행한다. 설치 기록이 없는 머신도 대상이다.
 
 1. `nvim --headless "+Lazy! clean" +qa`로 yazi.nvim, plenary.nvim을 지운다.
 2. Linux: `~/.local/bin/{fnm,bun,nvim}`이 새 위치(일반 파일, `~/.local/opt/nvim`)를 가리키는지 확인한다.

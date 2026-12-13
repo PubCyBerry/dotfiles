@@ -95,7 +95,11 @@ function Install-OrUpdate([string]$Command, [string]$Url) {
         if ($LASTEXITCODE) { Fail "$Command update failed" }
         return
     }
-    pwsh -NoProfile -ExecutionPolicy Bypass -Command "irm $Url | iex"
+    Invoke-Installer $Command $Url
+}
+
+function Invoke-Installer([string]$Command, [string]$Url) {
+    pwsh -NoProfile -ExecutionPolicy Bypass -Command "`$ErrorActionPreference = 'Stop'; Invoke-RestMethod '$Url' | Invoke-Expression"
     if ($LASTEXITCODE) { Fail "$Command installer failed: $Url" }
     Sync-Path
 }
@@ -132,7 +136,7 @@ Invoke-Step 'config files' {
     Deploy 'config\codex\hooks' "$UserHome\.codex\hooks"
     Merge-Config 'config\agy\hooks.json' "$UserHome\.gemini\config\hooks.json"
     Deploy 'config\agy\hooks' "$UserHome\.gemini\hooks"
-    Merge-Config 'config\herdr\config.windows.toml' "$env:APPDATA\herdr\config.toml"
+    Merge-Config 'config\herdr\config.windows.toml' "$env:APPDATA\herdr-core\config.toml"
     Deploy 'config\tmux\tmux.windows.conf' "$UserHome\.tmux.conf"
     Deploy 'config\nvim' "$env:LOCALAPPDATA\nvim"
     Deploy 'config\starship.toml' "$UserHome\.config\starship.toml"
@@ -153,10 +157,42 @@ Invoke-Step 'npm global packages' {
     if ($LASTEXITCODE) { Fail 'npm install -g' }
 }
 
-Invoke-Step 'Claude Code, Antigravity CLI, herdr' {
+Invoke-Step 'Claude Code, Antigravity CLI' {
     Install-OrUpdate claude 'https://claude.ai/install.ps1'
     Install-OrUpdate agy 'https://antigravity.google/cli/install.ps1'
-    Install-OrUpdate herdr 'https://herdr.dev/install.ps1'
+}
+
+Invoke-Step 'Herdr Core' {
+    Install-OrUpdate herdr-core 'https://releases.herdr.dev/core/install.ps1'
+}
+
+Invoke-Step 'Herdr Desktop' {
+    # Desktop에는 독립적인 update 명령이 없어 공식 설치기를 다시 실행한다.
+    Invoke-Installer herdr-app 'https://releases.herdr.dev/app/install.ps1'
+}
+
+Invoke-Step 'Herdr Desktop keys' {
+    $appHome = if ($env:HERDR_APP_HOME) { $env:HERDR_APP_HOME } else { "$UserHome\.config\herdr-app" }
+    Deploy 'config\herdr\tui-prefix' "$appHome\mods\tui-prefix"
+    $keys = Join-Path $appHome 'keys.json'
+    # 첫 실행 전에도 앱의 기본 단축키가 남도록 설치한 버전의 원본을 먼저 받는다.
+    if (-not (Test-Path -LiteralPath $keys)) {
+        $version = (Get-Item "$env:LOCALAPPDATA\Programs\herdr-app\herdr-app.exe").VersionInfo.ProductVersion
+        if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Unknown Herdr Desktop version' }
+        $url = "https://raw.githubusercontent.com/herdrdev/herdr-app/v$version/defaults/keys.json"
+        $defaults = (Invoke-WebRequest -Uri $url).Content
+        $bindings = $defaults | ConvertFrom-Json -AsHashtable
+        if (-not $bindings.global -or -not $bindings.terminal) { throw 'Invalid Herdr default keys' }
+        if (-not (Test-Path -LiteralPath $keys)) { Write-Text $keys $defaults }
+    }
+    Merge-Config 'config\herdr\keys.windows.json' $keys
+}
+
+if ((Get-Command herdr -CommandType Application -ErrorAction SilentlyContinue) -or
+    (Test-Path "$UserHome\.herdr\packages\standalone") -or (Test-Path "$env:LOCALAPPDATA\Programs\Herdr\bin") -or
+    (Test-Path "$env:APPDATA\herdr") -or (Test-Path "$env:LOCALAPPDATA\herdr") -or
+    (Test-Path "$UserHome\.agents\skills\herdr") -or (Test-Path "$UserHome\.claude\skills\herdr")) {
+    Write-Warning 'Legacy Herdr TUI detected. After a successful install, follow docs/herdr-migration.md.'
 }
 
 Invoke-Step 'shell profiles' {

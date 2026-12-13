@@ -53,7 +53,9 @@ install은 여러 번 실행해도 된다. 실행할 때마다 패키지 매니�
 - statusline: Claude Code의 statusline 명령이 `config/claude/statusline.sh`를 부르고, 이 스크립트가 claude-hud와 ccusage 출력을 합친다. claude-hud 경로는 실행할 때 찾으므로 Node나 플러그인이 업데이트돼도 동작한다. 표시 항목은 `config/claude/claude-hud.json`과 `statusline.sh`의 출력 처리가 정한다.
 - 시각 주입 hook: 에이전트가 사용자 입력을 처리하기 전에 현재 시각을 대화에 넣는다. 에이전트별 등록 위치는 [에이전트 사이의 동작 일치](docs/standards/agent-config.md#에이전트-사이의-동작-일치)에 있다.
 - output style: `config/claude/settings.json`의 `outputStyle`은 플러그인이 제공하는 스타일을 가리킨다. 새 머신에서는 플러그인 단계가 끝날 때까지 기본 스타일로 보인다.
-- herdr: Windows용 설정은 `config/herdr/config.windows.toml`이다. Windows에서는 `shell_mode`를 지정하지 않는다. 0.8 preview에서 `login`으로 두면 cmd.exe가 실행됐다. herdr를 먼저 실행해 `config.toml`이 생긴 머신에서는 병합에서 기존 값이 이기므로, 그 파일을 지우고 install을 다시 실행한다.
+- Herdr Core는 `herdr-core update`로 갱신한다. `hc`는 Core 설치기가 제공하는 짧은 명령이다. Desktop 설치기는 이미 설치된 Core를 갱신하지 않으므로 Core를 먼저 설치하고 매번 Desktop 설치기를 실행한다. Intel Mac에는 Core만 설치한다.
+- Windows에서는 `config/herdr/config.windows.toml`을 `%APPDATA%\herdr-core\config.toml`에 병합하고 `tui-prefix` mod를 Desktop에 배포한다. `keys.json`이 없을 때만 설치된 Desktop 버전의 기본 키를 받아 둔다. 그 위에 `keys.windows.json`을 병합할 때 기존 키가 우선한다. 앱은 직접 편집한 단축키 파일에 이후 버전의 기본 키를 자동으로 추가하지 않는다.
+- 예전 TUI의 에이전트 우선순위 정렬은 Desktop의 기본값이다. 기존 설치본은 [Herdr TUI 전환](docs/herdr-migration.md)에 따라 정리한다.
 - Windows SSH: WinGet 심볼릭 링크와 fnm junction은 SSH(네트워크 로그온) 세션에서 실행이 막힌다. `config/bash/bashrc`와 `config/powershell/profile.ps1`이 실제 경로를 PATH에 넣어 우회한다. 증상과 조치는 [이슈 #13](https://github.com/PubCyBerry/dotfiles/issues/13)에 있다.
 
 ## CI

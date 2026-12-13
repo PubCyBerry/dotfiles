@@ -8,4 +8,4 @@ anthropics/skills@pptx
 anthropics/skills@docx
 anthropics/skills@xlsx
 PubCyBerry/repo-scaffold@repo-scaffold
-herdrdev/herdr@herdr
+herdrdev/herdr-core@herdr-core
