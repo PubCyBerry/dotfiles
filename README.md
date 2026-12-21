@@ -52,8 +52,8 @@ Windows 11, macOS, Ubuntu에서 같은 터미널 환경과 AI 코딩 에이전�
 
 Claude Code에는 플러그인([`manifests/plugins.txt`](manifests/plugins.txt))과 skill([`manifests/skills.txt`](manifests/skills.txt))도 설치합니다.
 
-- 플러그인: Codex 연동(codex), statusline(claude-hud), 출력 스타일(fluent-output)
-- skill: 문서 파일 처리(pdf, docx, pptx, xlsx), skill 작성(skill-creator), 저장소 스캐폴딩(repo-scaffold), Herdr 제어(herdr-core)
+- 플러그인: Codex 연동(codex), statusline(claude-hud), 직접 만든 skill, agent, hook, 출력 스타일([kstack](https://github.com/PubCyBerry/kstack))
+- skill: 문서 파일 처리(pdf, docx, pptx, xlsx), skill 작성(skill-creator), Herdr 제어(herdr-core)
 
 ### 설정
 
@@ -62,7 +62,7 @@ Claude Code에는 플러그인([`manifests/plugins.txt`](manifests/plugins.txt))
 | 셸 프로파일 | fnm, zoxide, starship, fzf 초기화. `ls`, `ll`, `lt`를 eza로, `cat`을 bat으로 연결 |
 | git | delta pager, Neovim 편집기, 한글 파일명 그대로 표시, 기본 브랜치 `main`, `zdiff3` 충돌 표시 |
 | tmux | 마우스, truecolor, Neovim과 Claude Code에 맞춘 키 입력 설정 |
-| Claude Code | 현재 시각 주입 hook, statusline(claude-hud와 ccusage), 출력 스타일, 커밋 서명 끄기 |
+| Claude Code | statusline(claude-hud와 ccusage), 출력 스타일 선택, 커밋 서명 끄기. 현재 시각 주입 hook은 kstack 플러그인이 제공 |
 | Codex, Antigravity | 현재 시각 주입 hook |
 | Herdr (Windows) | Git Bash 기본 셸, `Ctrl+B`를 누른 뒤 `Alt+P`로 PowerShell 창 분할 |
 | starship | 프롬프트 설정 |

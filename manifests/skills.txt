@@ -7,5 +7,4 @@ anthropics/skills@pdf
 anthropics/skills@pptx
 anthropics/skills@docx
 anthropics/skills@xlsx
-PubCyBerry/repo-scaffold@repo-scaffold
 herdrdev/herdr-core@herdr-core

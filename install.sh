@@ -122,7 +122,6 @@ git config --global core.fileMode true
 
 step 'config files'
 merge_config config/claude/settings.json "$HOME/.claude/settings.json"
-deploy config/claude/hooks "$HOME/.claude/hooks"
 deploy config/claude/statusline.sh "$HOME/.claude/statusline.sh"
 deploy config/claude/claude-hud.json "$HOME/.claude/claude-hud.json"
 merge_config config/codex/config.toml "$HOME/.codex/config.toml"
