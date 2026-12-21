@@ -53,7 +53,7 @@ Windows 11, macOS, Ubuntu에서 같은 터미널 환경과 AI 코딩 에이전�
 Claude Code에는 플러그인([`manifests/plugins.txt`](manifests/plugins.txt))과 skill([`manifests/skills.txt`](manifests/skills.txt))도 설치합니다.
 
 - 플러그인: Codex 연동(codex), statusline(claude-hud), 직접 만든 skill, agent, hook, 출력 스타일([kstack](https://github.com/PubCyBerry/kstack))
-- skill: 문서 파일 처리(pdf, docx, pptx, xlsx), skill 작성(skill-creator), Herdr 제어(herdr-core)
+- skill: 문서 파일 처리(pdf, docx, pptx, xlsx), Herdr 제어(herdr-core)
 
 ### 설정
 
