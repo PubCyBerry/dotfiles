@@ -128,7 +128,6 @@ Invoke-Step 'git config' {
 
 Invoke-Step 'config files' {
     Merge-Config 'config\claude\settings.json' "$UserHome\.claude\settings.json"
-    Deploy 'config\claude\hooks' "$UserHome\.claude\hooks"
     Deploy 'config\claude\statusline.sh' "$UserHome\.claude\statusline.sh"
     Deploy 'config\claude\claude-hud.json' "$UserHome\.claude\claude-hud.json"
     Merge-Config 'config\codex\config.toml' "$UserHome\.codex\config.toml"

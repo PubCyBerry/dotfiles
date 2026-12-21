@@ -11,7 +11,7 @@
     "CLAUDE_CODE_SUPPRESS_SESSION_ATTRIBUTION": "1"
   },
   "language": "한국어",
-  "outputStyle": "fluent-output:fluent-output",
+  "outputStyle": "kstack:fluent-output",
   "remoteControlAtStartup": true,
   "permissions": {
     "defaultMode": "auto"
@@ -22,19 +22,6 @@
     "commit": "",
     "pr": "",
     "sessionUrl": false
-  },
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/temporal-context.sh"
-          }
-        ]
-      }
-    ]
   },
   "statusLine": {
     "type": "command",
