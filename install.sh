@@ -178,11 +178,12 @@ else
 fi
 
 step 'skills'
-while IFS='@' read -r repo name; do
-    if quiet npx -y skills add "$repo" --skill "$name" --global --yes --agent claude-code; then
-        echo "    $repo@$name"
+while read -r skill agents; do
+    # shellcheck disable=SC2086  # 에이전트 이름을 인자로 펼친다
+    if quiet npx -y skills add "${skill%%@*}" --skill "${skill#*@}" --global --yes --agent ${agents:-claude-code}; then
+        echo "    $skill"
     else
-        fail "skill $repo@$name"
+        fail "skill $skill"
     fi
 done < <(manifest skills.txt)
 

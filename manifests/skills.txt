@@ -1,4 +1,5 @@
-# Claude Code skills. 형식: owner/repo@skill-name
+# 에이전트 skill. 형식: owner/repo@skill-name [에이전트 ...]
+# 에이전트는 `npx skills add --agent`에 넘기는 이름이다. 생략하면 claude-code에만 설치한다.
 # install 스크립트가 줄마다 `npx skills add`를 실행한다. 이미 있으면 최신으로 덮어쓴다.
 # 버전을 고정할 수 없으므로 저장소를 추가할 때는 그 저장소를 직접 확인한다.
 
@@ -6,4 +7,4 @@ anthropics/skills@pdf
 anthropics/skills@pptx
 anthropics/skills@docx
 anthropics/skills@xlsx
-herdrdev/herdr-core@herdr-core
+herdrdev/herdr-core@herdr-core  claude-code pi

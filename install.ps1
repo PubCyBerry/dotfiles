@@ -202,9 +202,11 @@ Invoke-Step 'shell profiles' {
 }
 
 Invoke-Step 'skills' {
-    foreach ($skill in Get-Manifest 'skills.txt') {
+    foreach ($line in Get-Manifest 'skills.txt') {
+        $skill, $agents = -split $line
+        if (-not $agents) { $agents = 'claude-code' }
         $repo, $name = $skill -split '@', 2
-        npx -y skills add $repo --skill $name --global --yes --agent claude-code *> $null
+        npx -y skills add $repo --skill $name --global --yes --agent $agents *> $null
         if ($LASTEXITCODE) { Fail "skill $skill" } else { Write-Host "    $skill" }
     }
 }
