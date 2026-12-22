@@ -50,7 +50,7 @@ Windows 11, macOS, Ubuntu에서 같은 터미널 환경과 AI 코딩 에이전�
 | ccusage | npm 전역 패키지. 에이전트 토큰 사용량과 비용 리포트 |
 | defuddle | npm 전역 패키지. 웹 페이지 본문 추출 |
 
-Claude Code에는 플러그인([`manifests/plugins.txt`](manifests/plugins.txt))과 skill([`manifests/skills.txt`](manifests/skills.txt))도 설치합니다. herdr-core skill은 pi에도 설치합니다.
+Claude Code에는 플러그인([`manifests/plugins.txt`](manifests/plugins.txt))과 skill([`manifests/skills.txt`](manifests/skills.txt))도 설치합니다. herdr-core skill은 Codex, Antigravity, OpenCode, pi에도 설치합니다.
 
 - 플러그인: Codex 연동(codex), statusline(claude-hud), 직접 만든 skill, agent, hook, 출력 스타일([kstack](https://github.com/PubCyBerry/kstack))
 - skill: 문서 파일 처리(pdf, docx, pptx, xlsx), Herdr 제어(herdr-core)

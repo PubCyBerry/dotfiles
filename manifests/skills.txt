@@ -7,4 +7,4 @@ anthropics/skills@pdf
 anthropics/skills@pptx
 anthropics/skills@docx
 anthropics/skills@xlsx
-herdrdev/herdr-core@herdr-core  claude-code pi
+herdrdev/herdr-core@herdr-core  claude-code codex antigravity antigravity-cli opencode pi
