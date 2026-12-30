@@ -223,9 +223,16 @@ Invoke-Step 'Claude Code plugins' {
     }
 }
 
+Invoke-Step 'Pi packages' {
+    foreach ($package in Get-Manifest 'pi-packages.txt') {
+        pi install $package --no-approve *> $null
+        if ($LASTEXITCODE) { Fail "Pi package $package" } else { Write-Host "    $package" }
+    }
+}
+
 if ($Failed.Count) {
     Write-Host "`n==> $($Failed.Count) step(s) failed"
     $Failed | ForEach-Object { Write-Host "    [!] $_" }
     exit 1
 }
-Write-Host "`n==> Done. Restart the terminal and Claude Code."
+Write-Host "`n==> Done. Restart the terminal, Claude Code and Pi."

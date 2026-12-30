@@ -1,0 +1,4 @@
+# Pi 전역 패키지. 한 줄에 버전을 고정하지 않은 Git 소스를 하나씩 쓴다.
+# pi install은 처음에 저장소를 복제하고, 다시 실행하면 같은 소스를 최신 커밋으로 갱신한다.
+
+git:github.com/PubCyBerry/kstack

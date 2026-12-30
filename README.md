@@ -55,6 +55,8 @@ Claude Code에는 플러그인([`manifests/plugins.txt`](manifests/plugins.txt))
 - 플러그인: Codex 연동(codex), statusline(claude-hud), 직접 만든 skill, agent, hook, 출력 스타일([kstack](https://github.com/PubCyBerry/kstack))
 - skill: 문서 파일 처리(pdf, docx, pptx, xlsx), Herdr 제어(herdr-core)
 
+Pi에는 [패키지 목록](manifests/pi-packages.txt)에 있는 [kstack 확장](https://github.com/PubCyBerry/kstack/tree/main/pi)을 전역으로 설치합니다. 비동기 Bash 실행, 도구 실행 통계, 반복 호출 차단 기능을 제공합니다.
+
 ### 설정
 
 | 대상 | 내용 |
@@ -119,6 +121,13 @@ bash ~/dotfiles/config/macos/.macos
 cd ~/dotfiles && git pull
 bash install.sh                                      # macOS / Ubuntu
 pwsh -ExecutionPolicy Bypass -File .\install.ps1     # Windows
+```
+
+Pi의 kstack 패키지만 설치하거나 갱신하려면 다음 명령을 실행합니다. 이미 실행 중인 Pi에서는 진행 중인 작업이 끝난 뒤 `/reload`로 변경을 적용합니다.
+
+```bash
+pi install git:github.com/PubCyBerry/kstack --no-approve
+pi list --no-approve
 ```
 
 #10(2026-11) 이전 버전으로 설치한 머신은 먼저 에이전트에게 [docs/legacy-cleanup.md](docs/legacy-cleanup.md)를 실행시켜 예전 설치 잔재를 정리합니다.

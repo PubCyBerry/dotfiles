@@ -27,7 +27,7 @@ install은 버전을 고정하지 않고 실행할 때마다 최신을 받는다
 | 공식 installer와 각 도구의 `update` 명령 | install 스크립트의 공식 installer 단계 | 제작자 도메인의 HTTPS URL, 제작자가 만든 update 명령 |
 | GitHub 최신 릴리스 | `manifests/github-releases.tsv` | 제작자 저장소 |
 | npm 패키지 | `manifests/npm-global.txt` | 제작자 계정 |
-| skill, Claude Code 플러그인 | `manifests/skills.txt`, `manifests/plugins.txt` | 저장소 소유자 |
+| skill, Claude Code 플러그인, Pi 패키지 | `manifests/skills.txt`, `manifests/plugins.txt`, `manifests/pi-packages.txt` | 저장소 소유자 |
 
 새 항목을 넣기 전에 다음을 확인하고, 확인한 결과를 PR 본문에 쓴다.
 

@@ -14,7 +14,7 @@ okf_version: "0.2"
 * [설치 스크립트](standards/installer.md) - install.ps1과 install.sh의 범위, 단계 구성, 실패 처리, 배포 방식 선택 규칙을 정한다.
 * [패키지 매니페스트](standards/manifests.md) - manifests/ 파일의 형식, 도구를 추가하고 지우는 절차, 버전을 고정하지 않는 원칙을 정한다.
 * [스크립트 작성](standards/scripts.md) - bash, zsh, PowerShell 스크립트와 셸 프로파일의 호환성, 오류 처리, 인코딩 규칙을 정한다.
-* [에이전트 설정](standards/agent-config.md) - 에이전트별 설정과 hook을 모든 에이전트에서 같은 동작으로 유지하는 규칙을 정한다.
+* [에이전트 설정](standards/agent-config.md) - 에이전트별 설정과 hook을 일치시키고 플러그인, Pi 패키지, skill을 관리하는 규칙을 정한다.
 
 # 결정 기록
 

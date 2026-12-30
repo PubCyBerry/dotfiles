@@ -200,9 +200,22 @@ while read -r marketplace plugin; do
     fi
 done < <(manifest plugins.txt)
 
+step 'Pi packages'
+if command -v pi >/dev/null; then
+    while IFS= read -r package; do
+        if quiet pi install "$package" --no-approve; then
+            echo "    $package"
+        else
+            fail "Pi package $package"
+        fi
+    done < <(manifest pi-packages.txt)
+else
+    fail 'pi not found'
+fi
+
 if (( ${#FAILED[@]} )); then
     printf '\n==> %d step(s) failed\n' "${#FAILED[@]}"
     printf '    [!] %s\n' "${FAILED[@]}"
     exit 1
 fi
-printf '\n==> Done. Restart the shell and Claude Code.\n'
+printf '\n==> Done. Restart the shell, Claude Code and Pi.\n'
