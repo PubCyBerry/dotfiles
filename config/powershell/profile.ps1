@@ -87,6 +87,11 @@ if (Get-Command claude -ErrorAction SilentlyContinue) {
     function global:ccd { claude --dangerously-skip-permissions @args }
 }
 
+# Antigravity CLI 단축 별칭
+if (Get-Command agy -ErrorAction SilentlyContinue) {
+    function global:agyd { agy --dangerously-skip-permissions @args }
+}
+
 # bash → Git Bash 고정 (PATH 순서 상관없이. tmux pane은 WSL bash.exe가 먼저 잡혀서 명시 고정 필요)
 $gitBash = "$env:ProgramFiles\Git\bin\bash.exe"
 if (Test-Path $gitBash) {

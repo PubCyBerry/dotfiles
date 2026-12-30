@@ -36,3 +36,6 @@ if command -v bat >/dev/null; then
 fi
 
 alias ccd='claude --dangerously-skip-permissions'
+if command -v agy >/dev/null; then
+    alias agyd='agy --dangerously-skip-permissions'
+fi
