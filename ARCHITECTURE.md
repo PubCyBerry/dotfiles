@@ -32,6 +32,7 @@ install은 여러 번 실행해도 된다. 실행할 때마다 패키지 매니�
 
 - 패키지 매니저로 도구를 설치한 뒤에 git 설정과 설정 파일 배포를 한다.
 - fnm으로 Node.js LTS를 설치한 뒤에 npm 전역 패키지와 skills를 설치한다. 둘 다 Node.js가 필요하다.
+- npm 전역 패키지로 Pi를 설치한 뒤에 [Pi 패키지 목록](manifests/pi-packages.txt)을 적용한다. `pi install`은 이미 설치한 Git 소스도 갱신한다. 실행 위치에 따라 프로젝트 설정이 개입하지 않도록 `--no-approve`를 쓴다.
 - 공식 installer로 Claude Code를 설치한 뒤에 Claude Code 플러그인을 설치한다.
 - git 설정은 `config/git/gitconfig`의 키 중 아직 값이 없는 것만 넣는다. 이미 있는 값은 사용자 설정으로 본다.
 - 셸 밖에서 실행된 프로세스(hook 등)도 node를 찾도록, Node.js 단계가 fnm 기본 버전을 셸 프로파일과 무관한 위치에 연결한다.

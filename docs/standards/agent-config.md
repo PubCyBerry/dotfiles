@@ -1,14 +1,15 @@
 ---
 type: Standard
 title: 에이전트 설정
-description: 에이전트별 설정과 hook을 모든 에이전트에서 같은 동작으로 유지하는 규칙을 정한다.
+description: 에이전트별 설정과 hook을 일치시키고 플러그인, Pi 패키지, skill을 관리하는 규칙을 정한다.
 scope:
   - "config/claude/**"
   - "config/codex/**"
   - "config/agy/**"
   - "manifests/skills.txt"
   - "manifests/plugins.txt"
-generated: { by: claude-code/claude-opus-5-5, at: 2026-12-21T15:23:17+09:00 }
+  - "manifests/pi-packages.txt"
+generated: { by: codex/gpt-6, at: 2026-12-31T02:39:44+09:00 }
 ---
 
 # 에이전트 설정
@@ -52,13 +53,14 @@ generated: { by: claude-code/claude-opus-5-5, at: 2026-12-21T15:23:17+09:00 }
 ## kstack 플러그인
 
 - 직접 만든 Claude Code 확장 기능(skill, agent, hook, output style)은 [kstack](https://github.com/PubCyBerry/kstack) 저장소에서 관리하고, 이 저장소는 `manifests/plugins.txt`로 설치와 업데이트만 한다. 설정 병합은 기존 머신의 `hooks` 배열을 바꾸지 못하지만, 플러그인은 업데이트하면 모든 머신에 반영된다.
+- 직접 만든 Pi 확장도 kstack에서 관리한다. 이 저장소는 `manifests/pi-packages.txt`를 통해 패키지를 설치하고 갱신한다. 머신마다 다른 패키지 선택을 보존하기 위해 Pi의 설정 파일을 복사하지 않는다.
 - 플러그인으로 배포할 수 없는 설정(`env`, `permissions`, `statusLine`, `outputStyle` 선택 등)은 `config/claude/settings.json`에 둔다.
 - 고치지 않고 쓰는 외부 플러그인과 skill은 kstack에 복사하지 않고 `manifests/`에서 원본을 설치한다. 복사하면 원본의 업데이트가 반영되지 않는다.
 
 ## 플러그인과 skill
 
 - `plugins.txt`에서 플러그인을 빼면 `config/claude/settings.json`에서 그 플러그인을 가리키는 값(`outputStyle` 등)도 함께 뺀다. 가리키는 대상이 없는 값은 기본 동작으로 바뀐다.
-- 플러그인과 skill 저장소는 추가하기 전에 [외부 코드](../../SECURITY.md#외부-코드)의 확인 항목을 따른다.
+- 플러그인, Pi 패키지, skill 저장소는 추가하기 전에 [외부 코드](../../SECURITY.md#외부-코드)의 확인 항목을 따른다.
 
 ## 모델과 권한
 
